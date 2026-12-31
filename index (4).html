@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020"><meta name="description" content="CubeLab — an interactive 3D Rubik's Cube playground.">
+  <title>CubeLab — 3D Cube Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@500;600;800&display=swap" rel="stylesheet">
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--bg:#0b1020;--panel:#111a2e;--panel2:#151f35;--line:#26334c;--text:#eef3ff;--muted:#91a0ba;--cyan:#68e0d0;--blue:#829cff;--mono:'DM Mono',monospace;--sans:'Manrope',sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#1b2b4a 0,transparent 42%),var(--bg);color:var(--text);font-family:var(--sans);min-height:100vh}.app-shell{max-width:1240px;margin:auto;padding:0 34px}.topbar{height:76px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-size:19px;font-weight:800;letter-spacing:-.8px}.brand-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#68e0d0,#829cff);color:#10172a;font-size:22px}.brand-accent{color:var(--cyan)}.top-meta,.eyebrow,.control-tags,.pad-label,.stat span,.coming-label,footer{font-family:var(--mono);letter-spacing:1px;font-size:10px;color:var(--muted)}.top-meta{display:flex;align-items:center;gap:9px}.live-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px #68e0d0}.version{padding:4px 7px;border:1px solid var(--line);border-radius:5px}.icon-button{width:31px;height:31px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--text);font-weight:700;cursor:pointer}.hero{display:flex;align-items:end;justify-content:space-between;padding:43px 0 30px}.eyebrow{color:var(--cyan);margin:0 0 10px}h1{font-size:clamp(34px,5vw,54px);line-height:1.1;letter-spacing:-2.7px;margin:0;font-weight:800}h1 span{color:#8397c1}.subhead{color:var(--muted);font-size:13px;margin:13px 0 0}.status-pill{border:1px solid #68e0d044;border-radius:30px;padding:9px 13px;display:flex;align-items:center;gap:8px;font:10px var(--mono);letter-spacing:.8px;color:#b8f4e9}.workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.8fr);gap:16px}.cube-panel,.side-panel>div,.history-card,.coming-card{background:linear-gradient(145deg,#141f35,#10182a);border:1px solid var(--line);border-radius:15px}.cube-panel{padding:20px}.panel-heading,.section-title{display:flex;justify-content:space-between;align-items:center}.panel-heading h2,.section-title h2,.coming-card h2{margin:0;font-size:19px;letter-spacing:-.6px}.control-tags{display:flex;gap:12px;font-size:9px}.scene-wrap{height:410px;position:relative;overflow:hidden;border-radius:12px;background:radial-gradient(ellipse at 50% 48%,#243958 0,#17243a 35%,#111a2c 72%);margin-top:17px;touch-action:none;user-select:none;-webkit-user-select:none}#scene{width:100%;height:100%;cursor:grab}#scene:active{cursor:grabbing}#scene canvas{display:block;width:100%;height:100%;touch-action:none;-webkit-tap-highlight-color:transparent;outline:none}.scene-hint,.axis-chip{position:absolute;bottom:13px;font:9px var(--mono);color:#9cacc8;background:#0b1220b8;border:1px solid #ffffff17;border-radius:20px;padding:7px 10px;pointer-events:none}.scene-hint{left:13px;transition:opacity .5s}.scene-hint.hide{opacity:0}.axis-chip{right:13px}.move-pad{padding-top:17px}.pad-label{display:flex;justify-content:space-between;margin-bottom:10px}.pad-label span{color:#71819d}.move-buttons{display:grid;grid-template-columns:repeat(12,1fr);gap:7px}.move-btn{grid-column:span 2;background:#1a2942;border:1px solid #344561;border-radius:8px;color:#e8f0ff;padding:10px 2px;font:12px var(--mono);cursor:pointer;transition:.15s}.move-btn:hover{border-color:var(--cyan);background:#213650}.move-btn:active{transform:scale(.96)}.move-btn,.tool-btn,.primary-btn,.secondary-btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#68e0d0;color:#0c1824;font:600 13px var(--sans);padding:12px 18px;border-radius:30px;opacity:0;pointer-events:none;transition:.3s;z-index:9;box-shadow:0 10px 30px #0006}#toast.show{opacity:1;transform:translate(-50%,0)}.side-panel{display:flex;flex-direction:column;gap:12px}.side-panel>div{padding:17px}.timer{font:clamp(34px,4vw,45px) var(--mono);letter-spacing:-2px;margin:14px 0 17px}.timer-actions{display:flex;gap:8px}.primary-btn,.secondary-btn{border:0;border-radius:8px;padding:10px 13px;font:600 11px var(--sans);cursor:pointer}.primary-btn{background:var(--cyan);color:#0c1824;flex:1}.secondary-btn{background:#22304a;color:var(--text)}.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stats-grid .stat{background:#10192b;border:1px solid var(--line);border-radius:9px;padding:12px}.stat span{display:block;font-size:9px}.stat strong{display:block;font:18px var(--mono);margin-top:8px}.action-card .eyebrow,.notation-card .eyebrow{margin-bottom:12px}.tool-btn{width:100%;display:flex;align-items:center;gap:11px;padding:11px 0;background:none;border:0;border-top:1px solid #ffffff12;color:var(--text);text-align:left;cursor:pointer}.tool-icon{width:30px;height:30px;display:grid;place-items:center;background:#22324a;border-radius:8px;color:var(--cyan);font-size:19px}.tool-btn b,.tool-btn small{display:block}.tool-btn b{font-size:11px}.tool-btn small{font-size:9px;color:var(--muted);margin-top:3px}.tool-arrow{margin-left:auto;color:#7789a8}.notation-card p:not(.eyebrow){font-size:10px;color:#b9c6dc;margin:8px 0}.notation-card kbd{display:inline-block;background:#24324b;border:1px solid #3b4b67;border-radius:4px;padding:3px 5px;font:10px var(--mono);color:var(--cyan);margin-right:3px}.muted{color:var(--muted)!important}.bottom-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:16px}.history-card,.coming-card{padding:18px}.section-title{margin-bottom:14px}.section-title>span{font:10px var(--mono);color:var(--muted)}.history-list{display:flex;gap:7px;flex-wrap:wrap;min-height:35px}.history-token{background:#22324a;border:1px solid #344761;padding:7px 9px;border-radius:6px;font:11px var(--mono);color:var(--cyan)}.empty-state{font-size:11px;color:var(--muted);padding:8px 0}.coming-card{position:relative;overflow:hidden}.coming-icon{position:absolute;right:20px;top:15px;color:#38506e;font-size:52px}.coming-card h2{margin:0 0 9px}.coming-card>p:not(.eyebrow){max-width:390px;color:var(--muted);font-size:11px;line-height:1.7}.coming-label{display:inline-block;margin-top:6px;color:#a8b9d6;font-size:9px}footer{display:flex;justify-content:space-between;padding:24px 0 30px;font-size:9px;letter-spacing:.2px}footer b{color:var(--cyan);padding:0 5px}.modal-backdrop{position:fixed;inset:0;background:#050914c9;display:grid;place-items:center;padding:20px;z-index:5}.modal-backdrop[hidden]{display:none}.modal{position:relative;max-width:460px;width:100%;background:#152039;border:1px solid #34435e;border-radius:16px;padding:25px;box-shadow:0 25px 80px #0008}.modal h2{margin:0 0 18px}.modal-close{position:absolute;right:16px;top:12px;background:none;border:0;color:var(--text);font-size:25px;cursor:pointer}.help-row{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:12px 0;border-top:1px solid #ffffff14;font-size:11px;line-height:1.6}.help-row span,.modal-note{color:var(--muted)}.modal-note{font-size:10px;margin-top:14px}@media(max-width:760px){.app-shell{padding:0 15px}.topbar{height:62px}.top-meta{font-size:8px}.hero{padding:32px 0 22px;align-items:start;gap:15px;flex-direction:column}.status-pill{font-size:9px}.workspace{grid-template-columns:1fr}.scene-wrap{height:min(105vw,390px)}.bottom-grid{grid-template-columns:1fr}.control-tags{font-size:8px;gap:6px}.cube-panel{padding:14px}.move-buttons{gap:5px}.move-btn{padding:14px 1px;font-size:14px}footer{gap:10px;flex-direction:column}.timer{font-size:40px}}
+
+</style>
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar"><a class="brand" href="#"><span class="brand-mark">▦</span><span>Cube<span class="brand-accent">Lab</span></span></a><div class="top-meta"><span class="live-dot"></span> INTERACTIVE CUBE STUDIO <span class="version">v1.0</span></div><button class="icon-button" id="helpBtn" aria-label="Show controls">?</button></header>
+    <main>
+      <section class="hero"><div><p class="eyebrow">YOUR PUZZLE. YOUR PACE.</p><h1>Turn the impossible<br><span>into muscle memory.</span></h1><p class="subhead">A little space to scramble, explore and master the cube.</p></div><div class="status-pill"><span class="live-dot"></span> READY TO PLAY</div></section>
+      <section class="workspace">
+        <div class="cube-panel">
+          <div class="panel-heading"><div><p class="eyebrow">3D PLAYGROUND</p><h2>The Cube</h2></div><div class="control-tags"><span>DRAG CUBE TO TURN</span><span>DRAG SPACE TO ORBIT</span></div></div>
+          <div class="scene-wrap" id="sceneWrap"><div id="scene" aria-label="Interactive 3D Rubik's cube"></div><div class="scene-hint" id="sceneHint">Drag the cube to turn a layer · drag the background to orbit · pinch to zoom</div><div class="axis-chip">3 × 3 × 3</div></div>
+          <div class="move-pad"><div class="pad-label">QUICK MOVES <span>Tap or use keyboard</span></div><div class="move-buttons" id="moveButtons"></div></div>
+        </div>
+        <aside class="side-panel">
+          <div class="timer-card"><p class="eyebrow">SESSION TIMER</p><div class="timer" id="timer">00:00.00</div><div class="timer-actions"><button class="primary-btn" id="startBtn">Start timer</button><button class="secondary-btn" id="resetTimer">Reset</button></div></div>
+          <div class="stats-grid"><div class="stat"><span>MOVES</span><strong id="moveCount">0</strong></div><div class="stat"><span>BEST TIME</span><strong id="bestTime">—</strong></div></div>
+          <div class="action-card"><p class="eyebrow">PUZZLE TOOLS</p><button class="tool-btn" id="scrambleBtn"><span class="tool-icon">⤨</span><span><b>Scramble cube</b><small>Generate a fresh  scramble</small></span><span class="tool-arrow">↗</span></button><button class="tool-btn" id="undoBtn"><span class="tool-icon">↶</span><span><b>Undo last move</b><small>Step back through your turns</small></span><span class="tool-arrow">↗</span></button><button class="tool-btn" id="resetCubeBtn"><span class="tool-icon">⟲</span><span><b>Reset cube</b><small>Return to solved state</small></span><span class="tool-arrow">↗</span></button></div>
+          <div class="notation-card"><p class="eyebrow">MOVE NOTATION</p><p><kbd>R</kbd> Right <kbd>U</kbd> Up <kbd>F</kbd> Front</p><p><kbd>L</kbd> Left <kbd>D</kbd> Down <kbd>B</kbd> Back</p><p class="muted"><kbd>Shift</kbd> + move = inverse · <kbd>2</kbd> = repeat last turn · <kbd>⌫</kbd> = undo</p></div>
+        </aside>
+      </section>
+      <section class="bottom-grid"><div class="history-card"><div class="section-title"><div><p class="eyebrow">YOUR SESSION</p><h2>Move history</h2></div><span id="historyLabel">0 moves</span></div><div id="history" class="history-list"><span class="empty-state">Your moves will appear here.</span></div></div><div class="coming-card"><div class="coming-icon">✳</div><p class="eyebrow">IN THE WORKSHOP</p><h2>Solver mode</h2><p>A step-by-step solving engine is planned for the next milestone. For now, explore the cube and practise your turns.</p><span class="coming-label">COMING NEXT · KOCIEMBA SOLVER</span></div></section>
+      <footer><span>CubeLab <span class="muted">· Built for curious minds</span></span><span>Touch friendly <b>·</b> Keyboard ready <b>·</b> Runs in your browser</span></footer>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="helpModal" hidden><div class="modal"><button class="modal-close" id="closeHelp">×</button><p class="eyebrow">CONTROL GUIDE</p><h2>Make your move.</h2><div class="help-row"><b>Mouse / touch</b><span>Drag a row or column of the cube to turn it; let go and it snaps to the nearest quarter turn. Drag empty space to orbit, pinch or scroll to zoom.</span></div><div class="help-row"><b>Keyboard</b><span>R U L D F B to turn faces. Hold Shift for inverse turns.</span></div><div class="help-row"><b>Double turns</b><span>Press 2 right after a face key to repeat that turn.</span></div><p class="modal-note">The timer starts on your first move after a scramble and stops when the cube is solved.</p></div></div>
+  <script type="module">
+import * as THREE from 'three';
+
+const $ = s => document.querySelector(s);
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const HALF = Math.PI / 2;
+
+/* ---------------- renderer / scene ---------------- */
+const mount = $('#scene');
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(34, 1, .1, 100);
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); }
+catch (e) {
+  mount.innerHTML = '<p style="padding:20px;color:#9cacc8;font:13px sans-serif">WebGL is not available in this browser, so the 3D cube cannot start.</p>';
+  throw e;
+}
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(mount.clientWidth, mount.clientHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+mount.appendChild(renderer.domElement);
+const el = renderer.domElement;
+let dirty = true;                       // render only when something changed
+
+scene.add(new THREE.HemisphereLight(0xdceaff, 0x26334d, 2.0));
+const key = new THREE.DirectionalLight(0xffffff, 2.5); key.position.set(5, 8, 7); scene.add(key);
+const fill = new THREE.DirectionalLight(0x6e8dff, 1.2); fill.position.set(-5, -2, -5); scene.add(fill);
+
+/* ---------------- cube model ---------------- */
+const COLORS = { R: 0xe94b55, L: 0xff963e, U: 0xf5f5f0, D: 0xf0d447, F: 0x35c98b, B: 0x4285e8 };
+const FACES = [['R', [1, 0, 0]], ['L', [-1, 0, 0]], ['U', [0, 1, 0]], ['D', [0, -1, 0]], ['F', [0, 0, 1]], ['B', [0, 0, -1]]];
+const SP = 1.015, SIZE = .97;
+const root = new THREE.Group(); scene.add(root);
+const bodyMat = new THREE.MeshStandardMaterial({ color: 0x11151e, roughness: .42, metalness: .08 });
+const bodyGeo = new THREE.BoxGeometry(SIZE, SIZE, SIZE), stickerGeo = new THREE.PlaneGeometry(.78, .78);
+const stickerMats = Object.fromEntries(Object.entries(COLORS).map(([k, c]) => [k, new THREE.MeshStandardMaterial({ color: c, roughness: .3, metalness: .02 })]));
+const cubies = [], bodies = [], stickers = [];
+const Z = new THREE.Vector3(0, 0, 1);
+
+for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) {
+  const g = new THREE.Group(); g.position.set(x * SP, y * SP, z * SP);
+  const cubie = { mesh: g, coord: [x, y, z], home: [x, y, z] };
+  const body = new THREE.Mesh(bodyGeo, bodyMat); body.userData.cubie = cubie; g.add(body);
+  bodies.push(body); cubies.push(cubie);
+  for (const [name, n] of FACES) {
+    if (n[0] * x + n[1] * y + n[2] * z !== 1) continue;      // sticker only on outer faces
+    const s = new THREE.Mesh(stickerGeo, stickerMats[name]);
+    s.position.set(n[0] * .491, n[1] * .491, n[2] * .491);
+    s.quaternion.setFromUnitVectors(Z, new THREE.Vector3(...n));
+    s.userData.name = name; g.add(s); stickers.push(s);
+  }
+  root.add(g);
+}
+
+/* ---------------- camera (orbit with inertia) ---------------- */
+let theta = .6657, phi = 1.0768, radius = 10.6, vTheta = 0, vPhi = 0, lastMoveT = 0;
+function updateCamera() {
+  camera.position.set(radius * Math.sin(phi) * Math.sin(theta), radius * Math.cos(phi), radius * Math.sin(phi) * Math.cos(theta));
+  camera.lookAt(0, 0, 0); dirty = true;
+}
+function resize() {
+  const w = mount.clientWidth, h = mount.clientHeight; if (!w || !h) return;
+  camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setSize(w, h); dirty = true;
+}
+new ResizeObserver(resize).observe(mount);
+
+/* ---------------- moves ---------------- */
+const AX = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)];
+// [axis, layer, quarter-turns about +axis for the clockwise (unprimed) move]
+const MOVES = { R: [0, 1, -1], L: [0, -1, 1], M: [0, 0, 1], U: [1, 1, -1], D: [1, -1, 1], E: [1, 0, 1], F: [2, 1, -1], B: [2, -1, 1], S: [2, 0, -1] };
+const amountOf = m => m.endsWith("'") ? -1 : m.endsWith('2') ? 2 : 1;
+const invert = m => m.endsWith('2') ? m : m.endsWith("'") ? m[0] : m[0] + "'";
+function parse(m) { const [axis, layer, d] = MOVES[m[0]]; return { axis, layer, q: amountOf(m) * d }; }
+function notationFor(axis, layer, q) {
+  for (const [k, [a, l, d]] of Object.entries(MOVES)) if (a === axis && l === layer) {
+    const amt = q * d; return Math.abs(amt) === 2 ? k + '2' : amt > 0 ? k : k + "'";
+  }
+}
+const tween = (from, to, dur, fn) => new Promise(res => {
+  const t0 = performance.now();
+  (function f(now) {
+    const t = clamp((now - t0) / dur, 0, 1), e = 1 - Math.pow(1 - t, 3);
+    fn(from + (to - from) * e); dirty = true;
+    t < 1 ? requestAnimationFrame(f) : res();
+  })(t0);
+});
+function startPivot(axis, layer) {
+  const pivot = new THREE.Group(); root.add(pivot);
+  const set = cubies.filter(c => c.coord[axis] === layer);
+  set.forEach(c => pivot.attach(c.mesh));
+  return { pivot, set };
+}
+const _m = new THREE.Matrix4();
+function endPivot(p) {
+  p.set.forEach(c => {
+    const m = c.mesh; root.attach(m);
+    c.coord = m.position.toArray().map(v => Math.round(v / SP) || 0);         // snap away float drift
+    m.position.set(...c.coord.map(v => v * SP));
+    _m.makeRotationFromQuaternion(m.quaternion); _m.fromArray(_m.elements.map(Math.round));
+    m.quaternion.setFromRotationMatrix(_m);
+  });
+  root.remove(p.pivot); dirty = true;
+}
+
+let busy = false, history = [], scrambledPending = false;
+const queue = [];
+function enqueue(m, rec = true, fast = false) { queue.push({ m, rec, fast }); if (!busy) runQueue(); }
+async function runQueue() {
+  busy = true;
+  while (queue.length) {
+    const { m, rec, fast } = queue.shift();
+    const { axis, layer, q } = parse(m);
+    const p = startPivot(axis, layer);
+    const dur = (fast ? 60 : queue.length > 2 ? 70 : 150) * (Math.abs(q) === 2 ? 1.4 : 1);
+    await tween(0, q * HALF, dur, a => p.pivot.quaternion.setFromAxisAngle(AX[axis], a));
+    endPivot(p);
+    if (rec) recordMove(m);
+  }
+  busy = false; checkSolved();
+}
+function recordMove(m) {
+  const f = m[0], a = amountOf(m) === -1 ? 3 : amountOf(m), last = history[history.length - 1];
+  if (last && last[0] === f) {                       // merge R R -> R2, R R' -> nothing
+    const t = (amountOf(last) === -1 ? 3 : amountOf(last)) + a; history.pop();
+    const r = t % 4; if (r) history.push(f + ['', '', '2', "'"][r]);
+  } else history.push(m);
+  updateHistory();
+  if (scrambledPending && !timer.running) startTimer();
+  scrambledPending = false;
+}
+function undo() {
+  if (busy || !history.length) return;
+  const m = history.pop(); updateHistory(); enqueue(invert(m), false);
+}
+function updateHistory() {
+  $('#moveCount').textContent = history.length;
+  $('#historyLabel').textContent = `${history.length} move${history.length === 1 ? '' : 's'}`;
+  const h = $('#history'); h.innerHTML = '';
+  if (!history.length) { h.innerHTML = '<span class="empty-state">Your moves will appear here.</span>'; return; }
+  history.slice(-36).forEach(m => { const s = document.createElement('span'); s.className = 'history-token'; s.textContent = m; h.appendChild(s); });
+}
+function isSolved() {
+  const seen = {}, q = new THREE.Quaternion(), n = new THREE.Vector3();
+  for (const s of stickers) {
+    n.copy(Z).applyQuaternion(s.getWorldQuaternion(q)).round();
+    const k = n.toArray().join(','); seen[k] ??= s.userData.name;
+    if (seen[k] !== s.userData.name) return false;
+  }
+  return true;
+}
+function checkSolved() { if (timer.running && history.length && isSolved()) stopTimer(true); }
+
+/* ---------------- touch / mouse: turn layers, orbit, pinch ---------------- */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+const toScreen = v => { const q = v.clone().project(camera), r = el.getBoundingClientRect(); return new THREE.Vector2(q.x * r.width / 2, -q.y * r.height / 2); };
+function pick(x, y) {
+  const r = el.getBoundingClientRect();
+  ndc.set((x - r.left) / r.width * 2 - 1, -((y - r.top) / r.height) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects(bodies, false)[0]; if (!hit) return null;
+  const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld), a = [Math.abs(n.x), Math.abs(n.y), Math.abs(n.z)], i = a.indexOf(Math.max(...a));
+  const nn = new THREE.Vector3(); nn.setComponent(i, Math.sign(n.getComponent(i)));
+  return { cubie: hit.object.userData.cubie, n: nn, point: hit.point.clone() };
+}
+
+const pts = new Map();
+let mode = null, down = null, turning = null, pinchD = 0;
+const pinchDist = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+
+el.addEventListener('pointerdown', e => {
+  el.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  $('#sceneHint').classList.add('hide');
+  if (pts.size === 2) { if (mode !== 'turning') { mode = 'pinch'; down = null; pinchD = pinchDist(); } return; }
+  if (pts.size > 2) return;
+  const hit = busy ? null : pick(e.clientX, e.clientY);
+  down = { x: e.clientX, y: e.clientY, hit };
+  mode = hit ? 'pending' : 'orbit'; vTheta = vPhi = 0;
+});
+
+el.addEventListener('pointermove', e => {
+  const p = pts.get(e.pointerId); if (!p) return;
+  const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+  if (mode === 'pinch' && pts.size === 2) {
+    const d = pinchDist(); radius = clamp(radius * pinchD / d, 7, 16); pinchD = d; updateCamera(); return;
+  }
+  if (!down || pts.size !== 1) return;
+  if (mode === 'pending' && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 10) beginTurn(e);
+  if (mode === 'turning') updateTurn(e);
+  else if (mode === 'orbit') {
+    vTheta = -dx * .008; vPhi = -dy * .008; lastMoveT = performance.now();
+    theta += vTheta; phi = clamp(phi + vPhi, .25, Math.PI - .25); updateCamera();
+  }
+});
+
+function beginTurn(e) {
+  const { n, cubie, point } = down.hit, d = [e.clientX - down.x, e.clientY - down.y], p0 = toScreen(point);
+  let best = null;
+  for (const a of AX) {                                   // the two face directions a finger could slide along
+    if (Math.abs(a.dot(n)) > .5) continue;
+    const sd = toScreen(point.clone().add(a)).sub(p0), dot = sd.x * d[0] + sd.y * d[1];
+    if (!best || Math.abs(dot) > Math.abs(best.dot)) best = { a, sd, dot };
+  }
+  const sign = Math.sign(best.dot) || 1, t = best.a.clone().multiplyScalar(sign);
+  const rotAxis = new THREE.Vector3().crossVectors(n, t);   // turning about n x t moves the face along t
+  const axis = [rotAxis.x, rotAxis.y, rotAxis.z].findIndex(v => Math.abs(v) > .5);
+  const layer = cubie.coord[axis], sdir = best.sd.clone().multiplyScalar(sign);
+  turning = { axis, layer, rotAxis, ppu: sdir.length(), dir: sdir.clone().normalize(), axisSign: Math.sign(rotAxis.getComponent(axis)), angle: 0, v: 0, lastAlong: 0, lastT: performance.now(), ...startPivot(axis, layer) };
+  mode = 'turning'; busy = true;
+}
+function updateTurn(e) {
+  const t = turning, along = (e.clientX - down.x) * t.dir.x + (e.clientY - down.y) * t.dir.y, now = performance.now();
+  t.angle = clamp(along / (t.ppu * 1.6), -Math.PI, Math.PI);
+  t.pivot.quaternion.setFromAxisAngle(t.rotAxis, t.angle); dirty = true;
+  if (now - t.lastT > 8) { t.v = (along - t.lastAlong) / (now - t.lastT); t.lastAlong = along; t.lastT = now; }
+}
+async function finishTurn() {
+  const t = turning; let q = Math.round(t.angle / HALF);
+  if (q === 0 && Math.abs(t.v) > .45 && Math.abs(t.angle) > .08) q = Math.sign(t.v);   // quick flick = one turn
+  await tween(t.angle, q * HALF, 150, a => t.pivot.quaternion.setFromAxisAngle(t.rotAxis, a));
+  endPivot(t); turning = null;
+  if (q) recordMove(notationFor(t.axis, t.layer, q * t.axisSign));
+  busy = false; checkSolved();
+}
+function endPointer(e) {
+  pts.delete(e.pointerId);
+  if (mode === 'turning') { if (pts.size === 0) { mode = null; down = null; finishTurn(); } return; }
+  if (pts.size === 0) { if (performance.now() - lastMoveT > 70) vTheta = vPhi = 0; mode = null; down = null; }
+  else { mode = null; down = null; }
+}
+el.addEventListener('pointerup', endPointer); el.addEventListener('pointercancel', endPointer);
+el.addEventListener('wheel', e => { e.preventDefault(); radius = clamp(radius + e.deltaY * .008, 7, 16); updateCamera(); }, { passive: false });
+
+/* ---------------- buttons, keyboard, tools ---------------- */
+const moveButtons = $('#moveButtons');
+['R', 'R′', 'U', 'U′', 'L', 'L′', 'D', 'D′', 'F', 'F′', 'B', 'B′'].forEach(label => {
+  const b = document.createElement('button'); b.className = 'move-btn'; b.textContent = label; b.setAttribute('aria-label', `Turn ${label}`);
+  b.addEventListener('click', () => enqueue(label.replace('′', "'"))); moveButtons.appendChild(b);
+});
+let lastMove = null;
+window.addEventListener('keydown', e => {
+  if (e.target.matches('input,textarea') || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key.toUpperCase();
+  if (k.length === 1 && 'RULDFB'.includes(k)) { e.preventDefault(); lastMove = k + (e.shiftKey ? "'" : ''); enqueue(lastMove); }
+  else if (e.key === '2' && lastMove) enqueue(lastMove);                      // 2 = repeat last turn (gives a double turn)
+  else if (e.key === 'Backspace') { e.preventDefault(); undo(); }
+  else if (e.key === 'Escape') $('#helpModal').hidden = true;
+});
+$('#undoBtn').onclick = undo;
+$('#scrambleBtn').onclick = () => {
+  if (busy) return;
+  history = []; updateHistory(); resetTimer(); scrambledPending = true;
+  const axisOf = { R: 0, L: 0, U: 1, D: 1, F: 2, B: 2 }; let last = -1;
+  for (let i = 0; i < 22; i++) {
+    let f; do { f = 'RULDFB'[Math.random() * 6 | 0]; } while (axisOf[f] === last);
+    last = axisOf[f]; enqueue(f + ['', "'", '2'][Math.random() * 3 | 0], false, true);
+  }
+};
+$('#resetCubeBtn').onclick = () => {
+  if (busy) return;
+  cubies.forEach(c => { c.coord = [...c.home]; c.mesh.position.set(...c.home.map(v => v * SP)); c.mesh.quaternion.identity(); });
+  history = []; scrambledPending = false; updateHistory(); resetTimer(); dirty = true;
+};
+
+/* ---------------- timer (auto-starts after scramble, stops when solved) ---------------- */
+const timer = { running: false };
+let startAt = 0, elapsed = 0, raf = 0, best = 0;
+try { best = Number(localStorage.getItem('cubelab-best') || 0); } catch {}
+const timerEl = $('#timer'), startBtn = $('#startBtn');
+const fmt = ms => { const c = Math.floor(ms / 10) % 100, s = Math.floor(ms / 1000) % 60, m = Math.floor(ms / 60000); return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}.${String(c).padStart(2, '0')}`; };
+const showBest = () => $('#bestTime').textContent = best ? fmt(best) : '—';
+function tick() { if (!timer.running) return; elapsed = performance.now() - startAt; timerEl.textContent = fmt(elapsed); raf = requestAnimationFrame(tick); }
+function startTimer() { if (timer.running) return; timer.running = true; startAt = performance.now() - elapsed; startBtn.textContent = 'Stop timer'; tick(); }
+function stopTimer(solved) {
+  if (!timer.running) return;
+  timer.running = false; cancelAnimationFrame(raf); elapsed = performance.now() - startAt; timerEl.textContent = fmt(elapsed); startBtn.textContent = 'Start timer';
+  if (solved) {
+    const nb = !best || elapsed < best;
+    if (nb) { best = elapsed; try { localStorage.setItem('cubelab-best', best); } catch {} showBest(); }
+    toast(`Solved in ${fmt(elapsed)}${nb ? ' · new best!' : ''}`);
+  }
+}
+function resetTimer() { timer.running = false; cancelAnimationFrame(raf); elapsed = 0; timerEl.textContent = '00:00.00'; startBtn.textContent = 'Start timer'; }
+startBtn.onclick = () => timer.running ? stopTimer(false) : startTimer();
+$('#resetTimer').onclick = resetTimer;
+showBest();
+
+let toastT = 0;
+function toast(msg) {
+  let t = $('#toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+/* ---------------- help modal + main loop ---------------- */
+const modal = $('#helpModal');
+$('#helpBtn').onclick = () => modal.hidden = false;
+$('#closeHelp').onclick = () => modal.hidden = true;
+modal.addEventListener('click', e => { if (e.target === modal) modal.hidden = true; });
+
+updateCamera(); resize(); updateHistory();
+(function loop() {
+  requestAnimationFrame(loop);
+  if (mode !== 'orbit' && (Math.abs(vTheta) > 2e-4 || Math.abs(vPhi) > 2e-4)) {     // orbit inertia
+    theta += vTheta; phi = clamp(phi + vPhi, .25, Math.PI - .25); vTheta *= .92; vPhi *= .92; updateCamera();
+  }
+  if (dirty) { dirty = false; renderer.render(scene, camera); }
+})();
+
+</script>
+</body></html>
