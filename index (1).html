@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020"><meta name="description" content="CubeLab — an interactive 3D Rubik's Cube playground.">
+  <title>CubeLab — 3D Cube Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Manrope:wght@500;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar"><a class="brand" href="#"><span class="brand-mark">▦</span><span>Cube<span class="brand-accent">Lab</span></span></a><div class="top-meta"><span class="live-dot"></span> INTERACTIVE CUBE STUDIO <span class="version">v1.0</span></div><button class="icon-button" id="helpBtn" aria-label="Show controls">?</button></header>
+    <main>
+      <section class="hero"><div><p class="eyebrow">YOUR PUZZLE. YOUR PACE.</p><h1>Turn the impossible<br><span>into muscle memory.</span></h1><p class="subhead">A little space to scramble, explore and master the cube.</p></div><div class="status-pill"><span class="live-dot"></span> READY TO PLAY</div></section>
+      <section class="workspace">
+        <div class="cube-panel">
+          <div class="panel-heading"><div><p class="eyebrow">3D PLAYGROUND</p><h2>The Cube</h2></div><div class="control-tags"><span>DRAG CUBE TO TURN</span><span>DRAG SPACE TO ORBIT</span></div></div>
+          <div class="scene-wrap" id="sceneWrap"><div id="scene" aria-label="Interactive 3D Rubik's cube"></div><div class="scene-hint" id="sceneHint">Drag the cube to turn a layer · drag the background to orbit · pinch to zoom</div><div class="axis-chip">3 × 3 × 3</div></div>
+          <div class="move-pad"><div class="pad-label">QUICK MOVES <span>Tap or use keyboard</span></div><div class="move-buttons" id="moveButtons"></div></div>
+        </div>
+        <aside class="side-panel">
+          <div class="timer-card"><p class="eyebrow">SESSION TIMER</p><div class="timer" id="timer">00:00.00</div><div class="timer-actions"><button class="primary-btn" id="startBtn">Start timer</button><button class="secondary-btn" id="resetTimer">Reset</button></div></div>
+          <div class="stats-grid"><div class="stat"><span>MOVES</span><strong id="moveCount">0</strong></div><div class="stat"><span>BEST TIME</span><strong id="bestTime">—</strong></div></div>
+          <div class="action-card"><p class="eyebrow">PUZZLE TOOLS</p><button class="tool-btn" id="scrambleBtn"><span class="tool-icon">⤨</span><span><b>Scramble cube</b><small>Generate a fresh  scramble</small></span><span class="tool-arrow">↗</span></button><button class="tool-btn" id="undoBtn"><span class="tool-icon">↶</span><span><b>Undo last move</b><small>Step back through your turns</small></span><span class="tool-arrow">↗</span></button><button class="tool-btn" id="resetCubeBtn"><span class="tool-icon">⟲</span><span><b>Reset cube</b><small>Return to solved state</small></span><span class="tool-arrow">↗</span></button></div>
+          <div class="notation-card"><p class="eyebrow">MOVE NOTATION</p><p><kbd>R</kbd> Right <kbd>U</kbd> Up <kbd>F</kbd> Front</p><p><kbd>L</kbd> Left <kbd>D</kbd> Down <kbd>B</kbd> Back</p><p class="muted"><kbd>Shift</kbd> + move = inverse · <kbd>2</kbd> = repeat last turn · <kbd>⌫</kbd> = undo</p></div>
+        </aside>
+      </section>
+      <section class="bottom-grid"><div class="history-card"><div class="section-title"><div><p class="eyebrow">YOUR SESSION</p><h2>Move history</h2></div><span id="historyLabel">0 moves</span></div><div id="history" class="history-list"><span class="empty-state">Your moves will appear here.</span></div></div><div class="coming-card"><div class="coming-icon">✳</div><p class="eyebrow">IN THE WORKSHOP</p><h2>Solver mode</h2><p>A step-by-step solving engine is planned for the next milestone. For now, explore the cube and practise your turns.</p><span class="coming-label">COMING NEXT · KOCIEMBA SOLVER</span></div></section>
+      <footer><span>CubeLab <span class="muted">· Built for curious minds</span></span><span>Touch friendly <b>·</b> Keyboard ready <b>·</b> Runs in your browser</span></footer>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="helpModal" hidden><div class="modal"><button class="modal-close" id="closeHelp">×</button><p class="eyebrow">CONTROL GUIDE</p><h2>Make your move.</h2><div class="help-row"><b>Mouse / touch</b><span>Drag a row or column of the cube to turn it; let go and it snaps to the nearest quarter turn. Drag empty space to orbit, pinch or scroll to zoom.</span></div><div class="help-row"><b>Keyboard</b><span>R U L D F B to turn faces. Hold Shift for inverse turns.</span></div><div class="help-row"><b>Double turns</b><span>Press 2 right after a face key to repeat that turn.</span></div><p class="modal-note">The timer starts on your first move after a scramble and stops when the cube is solved.</p></div></div>
+  <script type="module" src="js/main.js"></script>
+</body></html>
